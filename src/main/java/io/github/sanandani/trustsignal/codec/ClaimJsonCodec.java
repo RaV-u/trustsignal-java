@@ -171,10 +171,17 @@ public final class ClaimJsonCodec {
 
         private int integer() {
             int start = position;
-            if (take('-') && position == input.length()) throw error("invalid integer");
-            while (position < input.length() && Character.isDigit(input.charAt(position))) position++;
-            if (start == position || (input.charAt(start) == '-' && start + 1 == position)) {
-                throw error("expected value");
+            take('-');
+            if (position == input.length() || input.charAt(position) < '0' || input.charAt(position) > '9') {
+                throw error("expected integer");
+            }
+            if (input.charAt(position) == '0') {
+                position++;
+                if (position < input.length() && input.charAt(position) >= '0' && input.charAt(position) <= '9') {
+                    throw error("leading zero in integer");
+                }
+            } else {
+                while (position < input.length() && input.charAt(position) >= '0' && input.charAt(position) <= '9') position++;
             }
             try {
                 return Integer.parseInt(input.substring(start, position));
@@ -222,7 +229,11 @@ public final class ClaimJsonCodec {
         }
 
         private void skipWhitespace() {
-            while (position < input.length() && Character.isWhitespace(input.charAt(position))) position++;
+            while (position < input.length()) {
+                char character = input.charAt(position);
+                if (character != ' ' && character != '\t' && character != '\n' && character != '\r') return;
+                position++;
+            }
         }
 
         private boolean peek(char expected) {
