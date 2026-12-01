@@ -20,7 +20,9 @@ import java.util.Set;
  * </pre>
  * The parser rejects malformed, duplicate, oversized, or out-of-order input.
  * The caller supplies the bytes, clock, limits, and stale-list behavior; this
- * class performs no I/O and never fetches a list.
+ * class performs no I/O and never fetches a list. Callers must authenticate the supplied
+ * bytes and verify their provenance before relying on any revocation result; this parser
+ * checks syntax, bounds, and freshness only and does not verify a signature or issuer.
  */
 public final class StatusListRevocationChecker implements RevocationChecker {
     private static final String HEADER = "trustsignal-status-list-v1";
