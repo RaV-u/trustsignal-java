@@ -56,6 +56,7 @@ This library does not determine identity, truth, hiring suitability, character, 
 - [Repository](https://github.com/sanandani/trustsignal-java)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Design and research mapping](docs/DESIGN.md)
+- [Benchmarking guide](docs/BENCHMARKING.md)
 - [Threat model](docs/THREAT_MODEL.md)
 - [Roadmap](docs/ROADMAP.md)
 - [API Javadoc](https://sanandani.github.io/trustsignal-java/api/)

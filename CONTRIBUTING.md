@@ -5,6 +5,7 @@
 - Install a JDK 21 or newer.
 - Run `./gradlew build` for compilation, tests, Javadoc, and coverage verification.
 - Run `./gradlew buildSite` to generate the static site under `build/site` (Node.js and `npx` are used to render Markdown).
+- Run `./gradlew jmh` for the repeatable verification fan-out benchmark; see the [benchmarking guide](docs/BENCHMARKING.md).
 
 ## Style
 
