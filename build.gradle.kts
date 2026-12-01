@@ -19,7 +19,7 @@ java {
 dependencies {
     testImplementation(platform(libs.junit.bom))
     testImplementation(libs.junit.jupiter)
-    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.11.4")
+    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:6.1.3")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.11.4")
     testImplementation(libs.jqwik)
     testImplementation(libs.archunit)
@@ -34,6 +34,25 @@ val jmhSourceSet = sourceSets.create("jmh") {
 dependencies {
     add("jmhImplementation", libs.jmh.core)
     add("jmhAnnotationProcessor", libs.jmh.generator)
+}
+
+tasks.register<JavaExec>("jmh") {
+    group = "verification"
+    description = "Run the sequential versus virtual-thread JMH comparison."
+    dependsOn(tasks.named(jmhSourceSet.classesTaskName))
+    mainClass.set("org.openjdk.jmh.Main")
+    classpath = jmhSourceSet.runtimeClasspath
+    val report = layout.buildDirectory.file("reports/jmh/results.json")
+    outputs.file(report)
+    doFirst {
+        report.get().asFile.parentFile.mkdirs()
+        val configured = providers.gradleProperty("jmhArgs").orNull
+        setArgs(if (configured.isNullOrBlank()) {
+            listOf("-wi", "3", "-i", "5", "-f", "1", "-rf", "json", "-rff", report.get().asFile.absolutePath)
+        } else {
+            configured.trim().split(Regex("\\s+"))
+        })
+    }
 }
 
 configurations.configureEach { resolutionStrategy.activateDependencyLocking() }
