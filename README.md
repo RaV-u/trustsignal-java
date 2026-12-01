@@ -56,6 +56,7 @@ This library does not determine identity, truth, hiring suitability, character, 
 - [Repository](https://github.com/sanandani/trustsignal-java)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Design and research mapping](docs/DESIGN.md)
+- [Synthetic ACE-U evidence examples](docs/SYNTHETIC_EVIDENCE.md)
 - [Benchmarking guide](docs/BENCHMARKING.md)
 - [Threat model](docs/THREAT_MODEL.md)
 - [Roadmap](docs/ROADMAP.md)
