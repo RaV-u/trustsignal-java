@@ -36,6 +36,25 @@ dependencies {
     add("jmhAnnotationProcessor", libs.jmh.generator)
 }
 
+tasks.register<JavaExec>("jmh") {
+    group = "verification"
+    description = "Run the sequential versus virtual-thread JMH comparison."
+    dependsOn(tasks.named(jmhSourceSet.classesTaskName))
+    mainClass.set("org.openjdk.jmh.Main")
+    classpath = jmhSourceSet.runtimeClasspath
+    val report = layout.buildDirectory.file("reports/jmh/results.json")
+    outputs.file(report)
+    doFirst {
+        report.get().asFile.parentFile.mkdirs()
+        val configured = providers.gradleProperty("jmhArgs").orNull
+        setArgs(if (configured.isNullOrBlank()) {
+            listOf("-wi", "3", "-i", "5", "-f", "1", "-rf", "json", "-rff", report.get().asFile.absolutePath)
+        } else {
+            configured.trim().split(Regex("\\s+"))
+        })
+    }
+}
+
 configurations.configureEach { resolutionStrategy.activateDependencyLocking() }
 dependencyLocking { lockAllConfigurations() }
 
