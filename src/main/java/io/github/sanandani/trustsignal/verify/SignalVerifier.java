@@ -10,7 +10,7 @@ public interface SignalVerifier {
      * Evaluates a signed claim.
      *
      * @param claim the claim to evaluate
-     * @return a verified, unverifiable, or invalid outcome
+     * @return a verified, inferred, unverifiable, or invalid outcome
      */
     SignalOutcome verify(SignedClaim claim);
 
